@@ -4,28 +4,6 @@ require 'vendor/autoload.php';
 
 use App\Enums\UnitTypes;
 use App\Game;
-//dd('kjkj', spl_autoload_functions());
-// Автозагрузка классов
-//spl_autoload_register(function ($class) {
-//    $file = __DIR__ . '/src/' . str_replace('\\', '/', $class) . '.php';
-//    if (file_exists($file)) {
-//        require_once $file;
-//    }
-//});
-
-//// Загрузка интерфейсов
-//require_once 'src/Interfaces/CanShoot.php';
-//require_once 'src/Interfaces/CanMove.php';
-//require_once 'src/Interfaces/CanTransport.php';
-//
-//// Загрузка классов
-//require_once 'src/TransportableType.php';
-//require_once 'src/Units/Unit.php';
-//require_once 'src/Units/Soldier.php';
-//require_once 'src/Units/Gun.php';
-//require_once 'src/Units/Tank.php';
-//require_once 'src/Units/BTR.php';
-//require_once 'src/Game.php';
 
 // Пример использования
 $game = new Game();
