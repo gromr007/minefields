@@ -49,7 +49,7 @@ abstract class Unit
     public function destroy(): void
     {
         $this->isAlive = false;
-        echo "{$this->name} уничтожен на позиции ({$this->x}, {$this->y})!\n";
+        echo "{$this->name} уничтожен на позиции ({$this->x}, {$this->y})! </br> \n";
     }
 
     /**

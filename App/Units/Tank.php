@@ -38,10 +38,10 @@ class Tank extends Unit implements CanShoot, CanMove
     public function shoot(): void
     {
         if (!$this->isAlive) {
-            echo "{$this->name} уничтожен и не может стрелять.\n";
+            echo "{$this->name} уничтожен и не может стрелять. </br> \n";
             return;
         }
-        echo "{$this->name} стреляет из орудия!\n";
+        echo "{$this->name} стреляет из орудия! </br> \n";
     }
 
     /**
@@ -53,10 +53,10 @@ class Tank extends Unit implements CanShoot, CanMove
     public function move(int $x, int $y): bool
     {
         if (!$this->isAlive) {
-            echo "{$this->name} уничтожен и не может двигаться.\n";
+            echo "{$this->name} уничтожен и не может двигаться. </br> \n";
             return false;
         }
-        echo "{$this->name} перемещается в ($x, $y)\n";
+        echo "{$this->name} перемещается в ($x, $y) </br> \n";
         $this->x = $x;
         $this->y = $y;
         return true;

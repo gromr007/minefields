@@ -38,10 +38,10 @@ class Gun extends Unit implements CanShoot, CanMove
     public function shoot(): void
     {
         if (!$this->isAlive) {
-            echo "{$this->name} уничтожена и не может стрелять.\n";
+            echo "{$this->name} уничтожена и не может стрелять. </br> \n";
             return;
         }
-        echo "{$this->name} производит выстрел!\n";
+        echo "{$this->name} производит выстрел! </br> \n";
     }
 
     /**
@@ -63,10 +63,10 @@ class Gun extends Unit implements CanShoot, CanMove
     public function move(int $x, int $y): bool
     {
         if (!$this->isAlive) {
-            echo "{$this->name} разбита и не может двигаться.\n";
+            echo "{$this->name} разбита и не может двигаться. </br> \n";
             return false;
         }
-        echo "{$this->name} перемещается в координату ($x, $y)\n";
+        echo "{$this->name} перемещается в координату ($x, $y) </br> \n";
         $this->x = $x;
         $this->y = $y;
         return true;

@@ -42,11 +42,11 @@ class BTR extends Unit implements CanMove, CanTransport
     public function move(int $x, int $y): bool
     {
         if (!$this->isAlive) {
-            echo "{$this->name} уничтожен и не может двигаться.\n";
+            echo "{$this->name} уничтожен и не может двигаться. </br> \n";
             return false;
         }
         echo "{$this->name} перемещается в ($x, $y)"
-             . ($this->passenger ? " с {$this->passenger->getName()}\n" : "\n");
+             . ($this->passenger ? " с {$this->passenger->getName()} </br> \n" : " </br> \n");
         $this->x = $x;
         $this->y = $y;
         return true;
@@ -60,24 +60,24 @@ class BTR extends Unit implements CanMove, CanTransport
     public function load(Unit $unit): bool
     {
         if (!$this->isAlive) {
-            echo "{$this->name} уничтожен и не может загружать юниты.\n";
+            echo "{$this->name} уничтожен и не может загружать юниты. </br> \n";
             return false;
         }
 
         if ($this->passenger !== null) {
-            echo "{$this->name} уже перевозит {$this->passenger->getName()}.\n";
+            echo "{$this->name} уже перевозит {$this->passenger->getName()}. </br> \n";
             return false;
         }
 
         // БТР может перевозить только солдат или пушки
         if (!($unit instanceof Soldier) && !($unit instanceof Gun)) {
-            echo "{$this->name} не может перевозить {$unit->getName()}.\n";
+            echo "{$this->name} не может перевозить {$unit->getName()}. </br> \n";
             return false;
         }
 
         $this->passenger = $unit;
 
-        echo "{$unit->getName()} загружен в {$this->name}.\n";
+        echo "{$unit->getName()} загружен в {$this->name}. </br> \n";
 
         return true;
     }
@@ -89,18 +89,18 @@ class BTR extends Unit implements CanMove, CanTransport
     public function unload(): ?Unit
     {
         if (!$this->isAlive) {
-            echo "{$this->name} уничтожен и не может разгружать юниты.\n";
+            echo "{$this->name} уничтожен и не может разгружать юниты. </br> \n";
             return null;
         }
 
         if ($this->passenger === null) {
-            echo "{$this->name} не перевозит никого.\n";
+            echo "{$this->name} не перевозит никого. </br> \n";
             return null;
         }
 
         $unit = $this->passenger;
 
-        echo "{$this->name} пытается выгрузить {$unit->getName()}.\n" . "</br>";
+        echo "{$this->name} пытается выгрузить {$unit->getName()}. </br> \n ";
 
         $unit->move($this->x, $this->y);
 

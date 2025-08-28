@@ -33,6 +33,8 @@ class Game
 
         $this->initializeMines();
         $this->initializeUnits();
+
+        echo "Start Game! </br> \n";
     }
 
     /**
@@ -81,7 +83,7 @@ class Game
     public function moveUnit(Unit $unit, int $x, int $y): bool
     {
         if ($x < 0 || $x >= $this->fieldWidth || $y < 0 || $y >= $this->fieldHeight) {
-            echo "Цель вне поля боя!\n";
+            echo "Цель вне поля боя! </br> \n";
             return false;
         }
 
@@ -114,20 +116,20 @@ class Game
     public function moveGunWithSoldiers(Gun $gun, array $soldiers, int $x, int $y): bool
     {
         if (count($soldiers) < 2) {
-            echo "Для перемещения пушки нужно 2 солдата!\n";
+            echo "Для перемещения пушки нужно 2 солдата! </br> \n";
             return false;
         }
 
         // Проверка, что все солдаты живы
         foreach ($soldiers as $soldier) {
             if (!$soldier->isAlive()) {
-                echo "Не все солдаты живы для перемещения пушки!\n";
+                echo "Не все солдаты живы для перемещения пушки! </br> \n";
                 return false;
             }
         }
 
         echo "Солдаты " . implode(', ', array_map(fn($s) => $s->getName(), $soldiers))
-             . " пытаются переместить {$gun->getName()} в ($x, $y)\n";
+             . " пытаются переместить {$gun->getName()} в ($x, $y) </br> \n";
 
         return $this->moveUnit($gun, $x, $y);
     }
@@ -152,15 +154,16 @@ class Game
         }
 
         if ($tanksCrossed >= 2) {
-            echo "ПОБЕДА! 2 танка пересекли минное поле!\n";
+            echo "ПОБЕДА! 2 танка пересекли минное поле! </br> \n";
             return true;
         }
 
         if ($soldiersCrossed >= 4) {
-            echo "ПОБЕДА! 4 солдата пересекли минное поле!\n";
+            echo "ПОБЕДА! 4 солдата пересекли минное поле! </br> \n";
             return true;
         }
 
+        echo "В Ожидании ПОБЕДЫ! </br> \n";
         return false;
     }
 
